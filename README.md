@@ -1,36 +1,125 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FinVerse: Finance Dashboard UI Assignment
 
-## Getting Started
+A premium frontend-only finance product built with Next.js + TypeScript.
 
-First, run the development server:
+- Exclusive landing page
+- Feature-complete finance dashboard
+- Frontend role simulation (Viewer/Admin)
+- Charts, insights, filtering, sorting, and polished UX
+
+## Tech Stack
+
+- Next.js (App Router)
+- TypeScript
+- Tailwind CSS
+- Redux Toolkit + React Redux
+- Recharts
+- Framer Motion
+- cmdk (command palette)
+
+## Run Locally
+
+```bash
+npm install
+npm run dev
+```
+
+Open http://localhost:3000.
+
+## Assignment Requirement Coverage
+
+### 1) Dashboard Overview
+Implemented:
+- Summary cards: Total Balance, Income, Expenses, MoM Expense card
+- Time-based visualization: 6-month balance trend area chart
+- Categorical visualization: spending breakdown pie chart
+
+### 2) Transactions Section
+Implemented:
+- Transaction list fields: Date, Amount, Category, Type, Description
+- Filtering: search, category, type
+- Sorting: date asc/desc, amount asc/desc
+- Empty state for no results
+
+### 3) Basic Role-Based UI
+Implemented:
+- Viewer mode: read-only data access
+- Admin mode: add/edit/delete transactions + budget editing
+- Role switcher in dashboard navbar for demonstration
+
+### 4) Insights Section
+Implemented:
+- Highest spending category
+- Monthly expense comparison vs previous month
+- Spend-to-income ratio
+
+### 5) State Management
+Implemented with Redux Toolkit:
+- Transactions data
+- Filters
+- Selected role
+- Theme
+- Budgets
+
+Also includes localStorage persistence for:
+- Transactions
+- Role
+- Theme
+- Budgets
+
+### 6) UI/UX Expectations
+Implemented:
+- Clean, premium fintech design
+- Mobile-responsive layout and table overflow handling
+- Loading skeletons for async mock API fetch
+- Graceful empty/no-data states
+
+## Selected Enhancements Implemented
+
+- Dark mode toggle with persistence
+- Mock API integration (simulated delay)
+- Budget goals with progress bars and over-budget highlight
+- CSV export for current filtered transactions
+- Monthly comparison panel (bar chart)
+- Command palette (`Ctrl/Cmd + K`) for quick actions
+
+## Project Structure
+
+```text
+src/
+	app/
+		page.tsx                # Landing page
+		dashboard/page.tsx      # Dashboard page
+		dashboard/loading.tsx   # Skeleton loading route
+		layout.tsx
+		globals.css
+	components/
+		landing/LandingPage.tsx
+		dashboard/DashboardPage.tsx
+		providers/AppProviders.tsx
+	store/
+		store.ts
+		hooks.ts
+		dashboardSlice.ts
+	lib/
+		mockApi.ts
+		mockData.ts
+		analytics.ts
+	types/
+		finance.ts
+```
+
+## Scripts
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run lint
+npm run build
+npm run start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Notes
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- This project is frontend-only by design for assignment evaluation.
+- RBAC is simulated in UI only (no backend auth).
+- Data is mocked and persisted in browser localStorage.
